@@ -1,0 +1,31 @@
+get-process | where-object {$_.workingset -gt 10MB}
+get-process / sort-object
+get-process | sort-object CPU 
+get-process | sort-object CPU -descending
+get-process | foreach-object {$_.Name}
+get-process | foreach-object  "{0} uses {1} KB" -f $_.Name. ($_.workingset /1KB}
+get-process | foreach-object { "{0}) uses {1} KB" -f $_.name, {$_.workingset / 1kB} }
+get-history | select-object -expandproperty CommandLine | Out-File -filepath /Users/mit8/PSpractice
+get-history |select-object -expandproperty commandline | out-file -filepath/Users/mit8/PSpractice
+get-history |select-object -expandproperty commandline | out-file -filepath /Users/mit8/PSpractice
+get-history |select-object -expandproperty commandline | out-file
+get-history |select-object -expandproperty commandline | out-file -filepath /Users/mit8/PSpractice
+get-history |select-object -expandproperty commandline | out-file -filepath /Users/mit8
+get-chilitem | outfile -filepath "/Users/mit8/PSpractice" -encoding UTF8
+get-childitem | outfile -filepath "/Users/mit8/PSpractice" -encoding UTF8
+Get-ChildItem | Out-File -FilePath "C:\work\result.txt" -Encoding UTF8
+Get-History | Select-Object -ExpandProperty CommandLine | Out-File -Encoding utf8 ~/Desktop/command_history.txt
+get-history | out-file -filepath /Users/mit8/PSpractice/Pipeline1.txt
+clear
+$person = [pscustomobject] @{
+Name = "Tanaka"
+Age = 30
+Occupation = "Developer"
+}
+$person
+$person | convertTo-Jason
+$person | convertTo-Jason
+#person | convertTo-Json
+$people = import-csv -path "/Users/mit8/Downloads/people.csv"
+$people
+get-history | select-object -expandproperty commandline | out-file -encoding utf8~ /Users/mit8/PSpractice/convert.txt
