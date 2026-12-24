@@ -1,4 +1,0 @@
-write-output "test"
-write-host "hello, world"
-get-process | format-table Name, ID, CPU
-get-history / select-object -expandproperty commandline | out-file /Users/mit8/PSpractice/write-out.txt
