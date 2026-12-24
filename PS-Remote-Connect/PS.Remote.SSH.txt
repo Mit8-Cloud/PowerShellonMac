@@ -1,0 +1,10 @@
+# 1. Connect to Windows VM via SSH
+ssh <username>@<VM_IP>
+
+# 2. Troubleshooting network connectivity & routing
+ping -c 3 <VM_IP>
+route -n get <VM_IP>
+ping -c 2 <gateway_IP>
+
+# 3. Retry SSH connection after firewall configuration
+ssh <username>@<VM_IP>
